@@ -1,8 +1,7 @@
 # AdPulse - robots.txt
-# Replace YOURSITE.com with your real domain.
 User-agent: *
 Allow: /
 Disallow: /404.html
 
 # Sitemap (absolute URL, as required by the standard)
-Sitemap: https://YOURSITE.com/sitemap.xml
+Sitemap: https://neeraj-cyber891.github.io/AdPulse/sitemap.xml
