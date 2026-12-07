@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AdPulse — style.css
+   InfoVista Hub — style.css
    A single stylesheet for the whole site.
    Sections:
      1. Design tokens & reset
@@ -308,6 +308,7 @@ html[data-theme="dark"] .theme-toggle .moon { display: none; }
 }
 .hero-body h2 { color: #fff; font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem); margin-bottom: .5rem; }
 .hero-body p { color: rgba(255, 255, 255, .82); margin-bottom: 1rem; font-size: .98rem; max-width: 56ch; }
+.hero-body > .chip { align-self: flex-start; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; font-size: .8rem; color: rgba(255, 255, 255, .78); }
 .hero-side { display: grid; gap: 22px; grid-template-rows: 1fr 1fr; }
 .hero-mini {
@@ -506,6 +507,27 @@ html[data-theme="dark"] .chip-solid { color: var(--brand-300); }
 .ad-native { width: 100%; }
 .ad-inarticle { width: 100%; }
 .ad-slot iframe { max-width: 100%; border: 0; }
+/* Native banners inject their own container; it must stay in the layout while
+   it loads, so these slots are never collapsed — only labelled once filled. */
+.ad-slot.has-native { margin: 26px auto; }
+.ad-slot.has-native .ad-label { display: none; }
+.ad-slot.has-native.is-filled .ad-label { display: block; }
+
+/* Clearly labelled sponsored link (Adsterra Smart Link) */
+.smartlink {
+  display: grid; grid-template-columns: 1fr auto; gap: .15rem .8rem; align-items: center;
+  padding: 14px 16px; border-radius: 14px; background: var(--grad); color: #fff;
+  transition: transform .2s, box-shadow .2s;
+}
+.smartlink:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(109, 40, 217, .28); }
+.smartlink-kicker { grid-column: 1; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; opacity: .88; font-weight: 800; }
+.smartlink-title { grid-column: 1; font-weight: 700; font-size: .95rem; line-height: 1.35; }
+.smartlink-arrow {
+  grid-column: 2; grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255, 255, 255, .18); display: grid; place-items: center;
+}
+.smartlink-arrow svg { width: 15px; height: 15px; }
+.smartlink-note { font-size: .72rem; color: var(--muted-2); margin: .6rem 0 0; line-height: 1.4; }
 
 /* ---------- 7. Sidebar widgets ------------------------------------------ */
 .sidebar { position: sticky; top: calc(var(--header-h) + 18px); display: grid; gap: 22px; }

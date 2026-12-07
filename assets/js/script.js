@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AdPulse — script.js
+   InfoVista Hub — script.js
    Vanilla JavaScript, no dependencies. Everything here runs in the browser;
    there is no backend. Each feature degrades gracefully if JavaScript is off.
    ========================================================================== */
@@ -38,7 +38,7 @@
   var themeBtn = $("#themeToggle");
   function applyTheme(mode) {
     document.documentElement.setAttribute("data-theme", mode);
-    store("adpulse-theme", mode);
+    store("infovista-theme", mode);
     if (themeBtn) {
       themeBtn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
       themeBtn.setAttribute("aria-label", mode === "dark" ? "Switch to light mode" : "Switch to dark mode");
@@ -59,12 +59,12 @@
      --------------------------------------------------------------------- */
   var topbar = $("#topbar");
   if (topbar) {
-    if (store("adpulse-topbar") === "closed") topbar.hidden = true;
+    if (store("infovista-topbar") === "closed") topbar.hidden = true;
     var closeBtn = $("#topbarClose");
     if (closeBtn) {
       closeBtn.addEventListener("click", function () {
         topbar.hidden = true;
-        store("adpulse-topbar", "closed");
+        store("infovista-topbar", "closed");
       });
     }
   }
@@ -122,10 +122,10 @@
 
   /* ---------------------------------------------------------------------
      4. Search
-     Articles come from assets/js/data.js (window.ADPULSE_ARTICLES) so the
+     Articles come from assets/js/data.js (window.INFOVISTA_ARTICLES) so the
      index is a few kilobytes and searching is instant and offline.
      --------------------------------------------------------------------- */
-  var ARTICLES = window.ADPULSE_ARTICLES || [];
+  var ARTICLES = window.INFOVISTA_ARTICLES || [];
 
   function searchArticles(query, limit) {
     var q = query.trim().toLowerCase();
@@ -426,7 +426,18 @@
       // Adsterra injects an iframe (banner/native) or an <ins> element. If one
       // of those exists and has real size, the slot is filled: show the frame
       // and the "Advertisement" label. Otherwise leave it invisible.
-      var creative = slot.querySelector("iframe, ins, img, [id^='container-']");
+      // Adsterra Native Banner: the network fills a container <div> of its own.
+      // That slot must stay in the layout while it loads, so it is never
+      // collapsed — we only add the frame + label once something is inside.
+      var nativeBox = slot.querySelector("[id^='container-']");
+      if (nativeBox) {
+        slot.classList.add("has-native");
+        slot.classList.remove("is-collapsed");
+        var nh = nativeBox.getBoundingClientRect().height;
+        slot.classList.toggle("is-filled", nh > 30);
+        return;
+      }
+      var creative = slot.querySelector("iframe, ins, img");
       var filled = false;
       if (creative) {
         var r = creative.getBoundingClientRect();

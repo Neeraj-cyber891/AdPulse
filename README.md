@@ -1,4 +1,15 @@
-# AdPulse — Your Ideas. Your Stories. Your Pulse.
+# InfoVista Hub - Netlify deploy copy
+
+> **Yeh build Netlify ke liye hai.** Canonical + `sitemap.xml`
+> `https://infovista-hub.netlify.app/` par set hain, Google Search Console ka verification
+> meta tag sab 32 pages me hai, aur **Adsterra ke saare codes already inserted** hain
+> (728x90, 468x60, 300x250, Native Banner, Smart Link, site-wide scripts).
+> Deploy: Netlify -> apni site -> **Deploys** tab -> neeche dashed box me **saari files** drag
+> karo. `app.netlify.com/drop` use **na** karo.
+
+---
+
+# InfoVista Hub — Your Ideas. Your Stories. Your Pulse.
 
 A complete, production-ready, multi-category blog built with **HTML5, CSS3 and vanilla
 JavaScript**. No build step, no framework, no paid library, no database. It runs on GitHub
@@ -10,7 +21,7 @@ advertising and Google Search Console.
 ## 1. What is in this folder
 
 ```
-AdPulse/
+InfoVista Hub/
 ├── index.html                  Homepage (hero, trending, latest, categories, popular, newsletter)
 ├── about.html                  About the publication + editorial policy
 ├── contact.html                Contact form (front-end only, see §8)
@@ -69,9 +80,9 @@ Three placeholders appear across the files. Replace them **before** you upload.
 
 | Placeholder | Where it is | Replace with |
 |---|---|---|
-| `YOURSITE.com` | `robots.txt`, `sitemap.xml`, every `<link rel="canonical">`, every `og:url` | your real domain, e.g. `adpulse.in` |
+| `YOURSITE.com` | `robots.txt`, `sitemap.xml`, every `<link rel="canonical">`, every `og:url` | your real domain, e.g. `infovista.in` |
 | `hello@YOURSITE.com` | about, contact, privacy, terms, disclaimer | your real email |
-| `@adpulse` | `<meta name="twitter:site">` in every page | your X/Twitter handle, or delete the tag |
+| `@infovista` | `<meta name="twitter:site">` in every page | your X/Twitter handle, or delete the tag |
 
 Fastest way — a find and replace across the whole folder:
 
@@ -84,7 +95,7 @@ Fastest way — a find and replace across the whole folder:
   grep -rl "YOURSITE.com" . | xargs sed -i 's/YOURSITE\.com/yourdomain.com/g'      # Linux
   ```
 
-If you host on `https://yourname.github.io/adpulse/`, the site URL includes the sub-folder.
+If you host on `https://yourname.github.io/infovista/`, the site URL includes the sub-folder.
 The simplest fix is to publish the repository as `yourname.github.io` (so the site sits at the
 root) or to use a custom domain — both are covered in §5.
 
@@ -99,7 +110,7 @@ A local server is better, because it matches how the site behaves online (paths,
 **Option A — Python (already installed on most computers)**
 
 ```bash
-cd AdPulse
+cd InfoVista Hub
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
@@ -124,9 +135,9 @@ ad code: some ad networks behave differently on `file://`.
 ### 4a. With the GitHub website (no tools needed)
 
 1. Sign in to GitHub → **New repository**.
-2. Name it `adpulse` (or `yourname.github.io`, see §5) → **Public** → **Create repository**.
+2. Name it `infovista` (or `yourname.github.io`, see §5) → **Public** → **Create repository**.
 3. On the empty repository page click **uploading an existing file**.
-4. Drag the **contents** of the `AdPulse` folder (all HTML files, `assets/`, `articles/`,
+4. Drag the **contents** of the `InfoVista Hub` folder (all HTML files, `assets/`, `articles/`,
    `categories/`, `robots.txt`, `sitemap.xml`) into the upload box.
    *Important:* upload the files inside the folder, not the folder itself, so `index.html` sits
    at the top level of the repository.
@@ -136,12 +147,12 @@ ad code: some ad networks behave differently on `file://`.
 ### 4b. With Git on your computer
 
 ```bash
-cd AdPulse
+cd InfoVista Hub
 git init
 git add .
-git commit -m "Initial AdPulse site"
+git commit -m "Initial InfoVista Hub site"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/adpulse.git
+git remote add origin https://github.com/YOUR-USERNAME/infovista.git
 git push -u origin main
 ```
 
@@ -157,13 +168,13 @@ read and write" on that repository). Your account password will not work.
 2. Under *Build and deployment* → **Source: Deploy from a branch**.
 3. **Branch: `main`**, folder **`/ (root)`** → **Save**.
 4. Wait 1–3 minutes, then reload the page. The URL appears at the top:
-   `https://YOUR-USERNAME.github.io/adpulse/`.
+   `https://YOUR-USERNAME.github.io/infovista/`.
 5. Open it. If you see the homepage, you are live.
 
 Notes:
 
-* **Sub-folder URL.** If the site lives at `/adpulse/`, your canonical URLs must include it
-  (`https://yourname.github.io/adpulse/...`). The cleanest solution is a repository named
+* **Sub-folder URL.** If the site lives at `/infovista/`, your canonical URLs must include it
+  (`https://yourname.github.io/infovista/...`). The cleanest solution is a repository named
   `YOUR-USERNAME.github.io`, which serves at the root, or a custom domain.
 * **Custom domain.** Buy a domain, add a file named `CNAME` (no extension) in the repository
   root containing just your domain, then in **Settings → Pages → Custom domain** enter the same
@@ -176,7 +187,7 @@ Notes:
 
 ## 6. Connect Adsterra advertisements
 
-AdPulse ships with **six clearly marked ad slots and no ad code**. Nothing fake is included:
+InfoVista Hub ships with **six clearly marked ad slots and no ad code**. Nothing fake is included:
 you paste your own Adsterra code, from your own publisher account.
 
 ### 6a. How to get the code from your Adsterra dashboard
@@ -187,7 +198,7 @@ you paste your own Adsterra code, from your own publisher account.
 3. Open **Websites → your website → Add new placement** (or *Placements → Create*).
 4. Choose a format. For a blog like this one, these work well:
 
-   | Format | Typical size | Best slot in AdPulse |
+   | Format | Typical size | Best slot in InfoVista Hub |
    |---|---|---|
    | Banner 728×90 | leaderboard | header, homepage banner, footer, between articles |
    | Banner 300×250 / 336×280 | medium rectangle | sidebar, in-article |
@@ -201,6 +212,31 @@ you paste your own Adsterra code, from your own publisher account.
    **Use it exactly as supplied** — do not edit, minify or "fix" it.
 6. Keep the placement name (e.g. "728x90 – header") in your dashboard so you can tell which
    slot earns what in the reports.
+
+### 6a-2. What is already inserted in this build
+
+Your Adsterra codes are already live in the HTML, so you do not need to paste anything for
+these two:
+
+* **Native Banner** (`bicea.org/21/3e0b4bf2...`) — inserted once per page in:
+  * `index.html` -> slot `ad-home-banner`
+  * all 12 files in `articles/` -> slot `ad-inarticle`
+* **Banner 728x90** (`cff8852a...`) — homepage header slot, and the
+  "between articles" slot on every article page.
+* **Banner 468x60** (`526f7bcc...`) — footer slot on every page.
+* **Banner 300x250** (`34e18d4f...`) — sidebar slot on every page that has a sidebar.
+* **Site-wide scripts** (`afders.org/1/...` and `bicea.org/14/...`) — loaded once per page,
+  just before `</body>`. These are the Social Bar / In-Page Push style formats.
+  To switch them off, delete those two `<script>` lines in any page (or in `build.py`,
+  `SITEWIDE_ADS`).
+* **Not placed yet:** 160x300, 160x600 and 320x50. The sidebar is 340px wide and the layout
+  has no mobile-only slot, so those sizes have nowhere sensible to go. Ask if you want a
+  dedicated skyscraper or mobile slot added.
+* **Smart Link** (`arwf.org/4/99000c6b...`) — sidebar widget on every page that has a sidebar,
+  clearly labelled "Advertisement / Sponsored", `rel="nofollow sponsored noopener"`,
+  opens in a new tab.
+
+To change or remove them, search the HTML for `bicea.org` or `arwf.org`.
 
 ### 6b. Where to paste each code
 
@@ -412,7 +448,7 @@ server is connected yet.
 
 ## 12. Licence and credits
 
-* Code and text in this project were written for AdPulse. Use them on your own site.
+* Code and text in this project were written for InfoVista Hub. Use them on your own site.
 * Cover art, logo and OG images are generated abstract graphics — no stock photos, no
   third-party assets, nothing to license.
 * Fonts: "Plus Jakarta Sans" is loaded from Google Fonts under the SIL Open Font License, with a

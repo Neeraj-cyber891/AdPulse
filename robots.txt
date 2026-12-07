@@ -1,7 +1,7 @@
-# AdPulse - robots.txt
+# InfoVista Hub - robots.txt
 User-agent: *
 Allow: /
 Disallow: /404.html
 
 # Sitemap (absolute URL, as required by the standard)
-Sitemap: https://neeraj-cyber891.github.io/AdPulse/sitemap.xml
+Sitemap: https://infovista-hub.netlify.app/sitemap.xml
